@@ -1,0 +1,111 @@
+/* ═══════════════════════════════════════════
+   TIPSY STUDIO — Design Tokens
+   All CSS Custom Properties from Style Guide
+   ═══════════════════════════════════════════ */
+
+:root {
+    /* ── Colors ── */
+    --bg-primary: #0A0A0F;
+    --bg-secondary: #12121A;
+    --bg-tertiary: #1A1A2E;
+
+    --accent-cyan: #00F0FF;
+    --accent-violet: #8B5CF6;
+    --accent-magenta: #D946EF;
+
+    --text-primary: #F0F0F5;
+    --text-secondary: #9CA3AF;
+    --text-muted: #4B5563;
+
+    --border: #1F2937;
+    --glow-cyan: rgba(0, 240, 255, 0.2);
+    --glow-violet: rgba(139, 92, 246, 0.2);
+
+    /* ── Gradients ── */
+    --gradient-primary: linear-gradient(135deg, #00F0FF, #8B5CF6, #D946EF);
+    --gradient-subtle: linear-gradient(180deg, #12121A 0%, #0A0A0F 100%);
+
+    /* ── Typography ── */
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --fs-h1: clamp(2.5rem, 6vw, 4.5rem);
+    --fs-h2: clamp(1.75rem, 4vw, 3rem);
+    --fs-h3: 1.5rem;
+    --fs-body: 1rem;
+    --fs-small: 0.875rem;
+    --fs-caption: 0.75rem;
+
+    --lh-heading: 1.1;
+    --lh-body: 1.6;
+
+    /* ── Spacing (8px base) ── */
+    --space-1: 0.25rem;
+    /* 4px */
+    --space-2: 0.5rem;
+    /* 8px */
+    --space-3: 0.75rem;
+    /* 12px */
+    --space-4: 1rem;
+    /* 16px */
+    --space-6: 1.5rem;
+    /* 24px */
+    --space-8: 2rem;
+    /* 32px */
+    --space-12: 3rem;
+    /* 48px */
+    --space-16: 4rem;
+    /* 64px */
+    --space-24: 6rem;
+    /* 96px */
+    --space-32: 8rem;
+    /* 128px */
+
+    /* ── Radius ── */
+    --radius-card: 16px;
+    --radius-btn: 12px;
+    --radius-pill: 9999px;
+    --radius-input: 12px;
+
+    /* ── Shadows ── */
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+    --glow-default: 0 0 20px var(--glow-cyan), 0 0 60px var(--glow-cyan);
+    --glow-hover: 0 0 30px var(--glow-violet), 0 0 80px var(--glow-violet);
+
+    /* ── Motion ── */
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-micro: 300ms;
+    --duration-section: 600ms;
+    --duration-hero: 1200ms;
+}
+
+/* ═══════════════════════════════════════════
+   Theme Variants
+   ═══════════════════════════════════════════ */
+
+/* Neon (Default) — already defined in :root */
+
+.theme-aurora {
+    --bg-primary: #0B1120;
+    --bg-secondary: #111827;
+    --bg-tertiary: #1E293B;
+    --accent-cyan: #34D399;
+    --accent-violet: #818CF8;
+    --accent-magenta: #818CF8;
+    --glow-cyan: rgba(52, 211, 153, 0.2);
+    --glow-violet: rgba(129, 140, 248, 0.2);
+    --gradient-primary: linear-gradient(135deg, #34D399, #818CF8);
+}
+
+.theme-void {
+    --bg-primary: #050505;
+    --bg-secondary: #0F0F0F;
+    --bg-tertiary: #1A1A1A;
+    --accent-cyan: #F97316;
+    --accent-violet: #EF4444;
+    --accent-magenta: #EF4444;
+    --glow-cyan: rgba(249, 115, 22, 0.2);
+    --glow-violet: rgba(239, 68, 68, 0.2);
+    --gradient-primary: linear-gradient(135deg, #F97316, #EF4444);
+}

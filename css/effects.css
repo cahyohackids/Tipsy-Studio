@@ -1,0 +1,169 @@
+/* ═══════════════════════════════════════════
+   TIPSY STUDIO — Visual Effects Styles
+   Particle Canvas, Dot Grid, Glow Trail, Scan Line
+   ═══════════════════════════════════════════ */
+
+/* ── Particle Canvas ── */
+#particleCanvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+/* Allow pointer interaction for mouse repulsion in hero only */
+.hero:hover #particleCanvas {
+    pointer-events: auto;
+}
+
+/* ── Dot Grid Background ── */
+.dot-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background-image: radial-gradient(circle, var(--text-muted) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 0%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 0%, transparent 100%);
+}
+
+/* ── Glow Trail ── */
+.glow-trail-container {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.glow-trail-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 8px var(--glow-cyan);
+    margin-top: -4px;
+    margin-left: -4px;
+    will-change: transform;
+}
+
+/* ── Scan Line ── */
+.scan-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(0, 240, 255, 0.05) 20%,
+            rgba(0, 240, 255, 0.15) 50%,
+            rgba(0, 240, 255, 0.05) 80%,
+            transparent 100%);
+    z-index: 3;
+    pointer-events: none;
+    animation: scanMove 6s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes scanMove {
+    0% {
+        top: -2px;
+    }
+
+    100% {
+        top: 100%;
+    }
+}
+
+/* ── Decorative Grid Lines (subtle) ── */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 50% 50% at 70% 50%, black 0%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 70% 50%, black 0%, transparent 100%);
+}
+
+/* ── Hero Section z-index stacking ── */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero__content {
+    position: relative;
+    z-index: 5;
+}
+
+.hero__orb {
+    z-index: 2;
+}
+
+/* ── Ambient floating shapes (CSS-only decoration) ── */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 60%;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(139, 92, 246, 0.08);
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation: morphShape 15s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes morphShape {
+
+    0%,
+    100% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        transform: rotate(0deg) scale(1);
+    }
+
+    25% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        transform: rotate(90deg) scale(1.1);
+    }
+
+    50% {
+        border-radius: 40% 60% 70% 30% / 50% 60% 30% 60%;
+        transform: rotate(180deg) scale(0.95);
+    }
+
+    75% {
+        border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
+        transform: rotate(270deg) scale(1.05);
+    }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .glow-trail-container {
+        display: none;
+    }
+
+    .dot-grid {
+        background-size: 24px 24px;
+        opacity: 0.08;
+    }
+
+    .hero::after {
+        display: none;
+    }
+
+    .scan-line {
+        opacity: 0.3;
+    }
+}

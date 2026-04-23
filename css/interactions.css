@@ -1,0 +1,202 @@
+/* ═══════════════════════════════════════════
+   TIPSY STUDIO — Interaction Styles
+   Custom Cursor, Tilt Shine, Scramble, Counters
+   ═══════════════════════════════════════════ */
+
+/* ── Custom Cursor ── */
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 10001;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: var(--accent-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--glow-cyan);
+}
+
+.cursor-ring {
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border: 1.5px solid rgba(0, 240, 255, 0.4);
+    border-radius: 50%;
+    transition: width 0.3s var(--ease-expo),
+        height 0.3s var(--ease-expo),
+        margin 0.3s var(--ease-expo),
+        border-color 0.3s var(--ease-expo),
+        background 0.3s var(--ease-expo);
+}
+
+.cursor-ring.cursor-enlarged {
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-color: rgba(139, 92, 246, 0.5);
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.cursor-dot.cursor-enlarged {
+    transform-origin: center;
+}
+
+.cursor-dot.cursor-click {
+    transform: scale(0.5) !important;
+}
+
+.cursor-ring.cursor-click {
+    width: 28px !important;
+    height: 28px !important;
+    margin: -14px 0 0 -14px !important;
+}
+
+/* Hide default cursor when custom is active */
+.custom-cursor-active,
+.custom-cursor-active * {
+    cursor: none !important;
+}
+
+/* ── 3D Tilt Shine Overlay ── */
+.tilt-shine {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 5;
+    border-radius: inherit;
+}
+
+/* ── Text Scramble Characters ── */
+.scramble-char {
+    color: var(--accent-cyan);
+    opacity: 0.7;
+    font-family: var(--font-mono);
+}
+
+.scramble-target {
+    display: inline;
+}
+
+/* ── Split Word Reveal ── */
+.split-word {
+    display: inline-block;
+    overflow: hidden;
+}
+
+.split-word__inner {
+    display: inline-block;
+    transform: translateY(100%);
+    opacity: 0;
+    animation: splitReveal 0.6s var(--ease-expo) forwards;
+}
+
+@keyframes splitReveal {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ── Section Label Animate ── */
+.section-label {
+    overflow: hidden;
+}
+
+.section-label.label-animate::before {
+    animation: labelLine 0.8s var(--ease-expo) forwards;
+}
+
+@keyframes labelLine {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+
+    to {
+        width: 12px;
+        opacity: 1;
+    }
+}
+
+/* ── Stats / Counter Section ── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+    padding: var(--space-12) 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-top: var(--space-12);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: var(--space-2);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-caption);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* ── Active Nav Link Highlight ── */
+.navbar__link.active {
+    color: var(--text-primary);
+}
+
+.navbar__link.active::after {
+    width: 100%;
+}
+
+/* ── Enhanced Form Focus ── */
+.form-input:focus,
+.form-textarea:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.08),
+        0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+/* ── Responsive Cursor ── */
+@media (max-width: 768px) {
+
+    .cursor-dot,
+    .cursor-ring {
+        display: none !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+    }
+}

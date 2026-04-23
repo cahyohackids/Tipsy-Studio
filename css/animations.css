@@ -1,0 +1,208 @@
+/* ═══════════════════════════════════════════
+   TIPSY STUDIO — Animations
+   Keyframes, Scroll Reveal, Transitions
+   ═══════════════════════════════════════════ */
+
+/* ── Keyframes ── */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(-50%) translateX(0);
+    }
+
+    25% {
+        transform: translateY(-52%) translateX(10px);
+    }
+
+    50% {
+        transform: translateY(-48%) translateX(-5px);
+    }
+
+    75% {
+        transform: translateY(-51%) translateX(8px);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes preloaderBar {
+    0% {
+        width: 0%;
+    }
+
+    60% {
+        width: 70%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Scroll Reveal ── */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(6px);
+    transition: opacity var(--duration-section) var(--ease-expo),
+        transform var(--duration-section) var(--ease-expo),
+        filter var(--duration-section) var(--ease-expo);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* Stagger delays for sequential reveals */
+.stagger-1 {
+    transition-delay: 100ms;
+}
+
+.stagger-2 {
+    transition-delay: 200ms;
+}
+
+.stagger-3 {
+    transition-delay: 300ms;
+}
+
+.stagger-4 {
+    transition-delay: 400ms;
+}
+
+.stagger-5 {
+    transition-delay: 500ms;
+}
+
+.stagger-6 {
+    transition-delay: 600ms;
+}
+
+/* ── Hero Entrance ── */
+.hero-entrance {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(10px);
+}
+
+.hero-entrance.animate {
+    animation: fadeUp var(--duration-hero) var(--ease-expo) forwards;
+}
+
+.hero-entrance.delay-1 {
+    animation-delay: 200ms;
+}
+
+.hero-entrance.delay-2 {
+    animation-delay: 400ms;
+}
+
+.hero-entrance.delay-3 {
+    animation-delay: 600ms;
+}
+
+.hero-entrance.delay-4 {
+    animation-delay: 800ms;
+}
+
+/* ── Hover Glow Transition ── */
+.hover-glow {
+    transition: box-shadow var(--duration-micro) var(--ease-expo);
+}
+
+.hover-glow:hover {
+    box-shadow: var(--glow-default);
+}
+
+/* ── Gradient Shimmer (for loading states) ── */
+.shimmer {
+    background: linear-gradient(90deg,
+            var(--bg-secondary) 25%,
+            var(--bg-tertiary) 50%,
+            var(--bg-secondary) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* ── Ambient Glow Pulse (for hero orb) ── */
+.glow-pulse {
+    animation: pulse 4s ease-in-out infinite;
+}
+
+/* ── Link Underline Animation ── */
+.link-animated {
+    position: relative;
+    display: inline-block;
+}
+
+.link-animated::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gradient-primary);
+    transition: width var(--duration-micro) var(--ease-expo);
+}
+
+.link-animated:hover::after {
+    width: 100%;
+}

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tipsy Studio — Building the Interface of Tomorrow</title>
+    <meta name="description"
+        content="Tipsy Studio is a creative design & frontend development studio building bold, futuristic digital experiences for startups, agencies, and Web3 projects." />
+
+    <!-- SEO & Social -->
+    <meta name="theme-color" content="#0A0A0F" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tipsy Studio — Building the Interface of Tomorrow" />
+    <meta property="og:description"
+        content="Bold digital experiences that blend cinematic aesthetics with pixel-perfect engineering." />
+    <meta property="og:image" content="assets/project-nexus.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tipsy Studio" />
+    <meta name="twitter:description" content="UI/UX Designer × Creative Frontend Developer" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://tipsystudio.dev" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/index.css" />
+
+    <!-- Favicon (inline SVG) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════
+       PRELOADER
+       ═══════════════════════════════════════ -->
+    <div class="preloader" id="preloader">
+        <div class="preloader__text">Tipsy<span>.</span></div>
+        <div class="preloader__bar">
+            <div class="preloader__bar-inner"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+       NOISE OVERLAY
+       ═══════════════════════════════════════ -->
+    <div class="noise-overlay" id="noise"></div>
+
+    <!-- ═══════════════════════════════════════
+       NAVBAR
+       ═══════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar__inner">
+            <a href="#" class="navbar__logo">Tipsy<span>.</span></a>
+            <div class="navbar__links">
+                <a href="#work" class="navbar__link">Work</a>
+                <a href="#about" class="navbar__link">About</a>
+                <a href="#contact" class="navbar__link">Contact</a>
+            </div>
+            <div class="navbar__actions">
+                <button class="navbar__kbd" id="cmdTrigger" aria-label="Open Command Palette">
+                    <span>⌘</span><span>K</span>
+                </button>
+                <a href="#contact" class="btn btn-primary btn-pill">
+                    <i data-lucide="zap" style="width:16px;height:16px;"></i>
+                    Connect
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════
+       COMMAND PALETTE
+       ═══════════════════════════════════════ -->
+    <div class="command-palette" id="commandPalette">
+        <div class="command-palette__box">
+            <input type="text" class="command-palette__input" id="cmdInput" placeholder="Jump to section..."
+                autocomplete="off" />
+            <ul class="command-palette__list" id="cmdList">
+                <li class="command-palette__item" data-target="#hero">
+                    <i data-lucide="home" style="width:16px;height:16px;"></i> Hero
+                </li>
+                <li class="command-palette__item" data-target="#highlights">
+                    <i data-lucide="layers" style="width:16px;height:16px;"></i> What I Do
+                </li>
+                <li class="command-palette__item" data-target="#work">
+                    <i data-lucide="briefcase" style="width:16px;height:16px;"></i> Selected Work
+                </li>
+                <li class="command-palette__item" data-target="#about">
+                    <i data-lucide="user" style="width:16px;height:16px;"></i> About
+                </li>
+                <li class="command-palette__item" data-target="#testimonials">
+                    <i data-lucide="message-circle" style="width:16px;height:16px;"></i> Testimonials
+                </li>
+                <li class="command-palette__item" data-target="#contact">
+                    <i data-lucide="mail" style="width:16px;height:16px;"></i> Contact
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+       HERO SECTION
+       ═══════════════════════════════════════ -->
+    <section class="hero section" id="hero">
+        <div class="container">
+            <div class="hero__content">
+                <div class="badge hero-entrance delay-1">
+                    <i data-lucide="sparkles" style="width:12px;height:12px;"></i>
+                    UI/UX Designer × Frontend Developer
+                </div>
+                <h1 class="hero-entrance delay-2">
+                    Tipsy<br /><span class="gradient-text">Studio</span>
+                </h1>
+                <p class="hero__tagline hero-entrance delay-3">
+                    Building the Interface of Tomorrow — bold digital experiences
+                    that blend cinematic aesthetics with pixel-perfect engineering.
+                </p>
+                <div class="hero__actions hero-entrance delay-4">
+                    <a href="#work" class="btn btn-primary btn-pill btn-lg">
+                        <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                        View Work
+                    </a>
+                    <a href="#contact" class="btn btn-pill btn-lg">
+                        Let's Talk
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="hero__orb" aria-hidden="true" data-parallax="0.3"></div>
+        <!-- Particle canvas for hero background -->
+        <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+       HIGHLIGHTS — "What I Do"
+       ═══════════════════════════════════════ -->
+    <section class="section" id="highlights">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Services</span>
+                <h2>What I Do</h2>
+                <p>Crafting digital experiences at the intersection of design, code, and strategy.</p>
+            </div>
+            <div class="grid-3">
+                <!-- Card 1: Design -->
+                <div class="card reveal stagger-1">
+                    <div class="card__icon">
+                        <i data-lucide="palette" style="width:24px;height:24px;"></i>
+                    </div>
+                    <h3 class="card__title">Design</h3>
+                    <p class="card__description">
+                        Immersive UI/UX for web and mobile — from wireframes to
+                        high-fidelity prototypes that feel alive.
+                    </p>
+                </div>
+                <!-- Card 2: Development -->
+                <div class="card reveal stagger-2">
+                    <div class="card__icon">
+                        <i data-lucide="code-2" style="width:24px;height:24px;"></i>
+                    </div>
+                    <h3 class="card__title">Development</h3>
+                    <p class="card__description">
+                        Pixel-perfect frontend with modern frameworks, buttery-smooth
+                        animations, and performance-obsessed code.
+                    </p>
+                </div>
+                <!-- Card 3: Strategy -->
+                <div class="card reveal stagger-3">
+                    <div class="card__icon">
+                        <i data-lucide="target" style="width:24px;height:24px;"></i>
+                    </div>
+                    <h3 class="card__title">Strategy</h3>
+                    <p class="card__description">
+                        Brand positioning, design systems, and creative direction
+                        that turns vision into a cohesive digital identity.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+       PROJECTS — "Selected Work"
+       ═══════════════════════════════════════ -->
+    <section class="section" id="work">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Portfolio</span>
+                <h2>Selected Work</h2>
+                <p>A curated showcase of projects across Web3, SaaS, and creative tech.</p>
+            </div>
+            <!-- Filter Bar -->
+            <div class="filter-bar reveal">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web3">Web3</button>
+                <button class="filter-btn" data-filter="saas">SaaS</button>
+                <button class="filter-btn" data-filter="branding">Branding</button>
+                <button class="filter-btn" data-filter="mobile">Mobile</button>
+            </div>
+            <!-- Project Grid -->
+            <div class="grid-projects" id="projectGrid">
+                <!-- Project 1 -->
+                <div class="project-card reveal stagger-1" data-category="web3">
+                    <div class="project-card__image">
+                        <img src="assets/project-nexus.png" alt="Nexus Protocol DeFi Dashboard" loading="lazy" />
+                        <div class="project-card__overlay">
+                            <span class="badge">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-card__info">
+                        <span class="project-card__category">Web3 · DeFi</span>
+                        <h3 class="project-card__title">Nexus Protocol</h3>
+                        <p class="project-card__desc">Decentralized trading dashboard with real-time charts, wallet
+                            integration, and token swap engine.</p>
+                        <div class="project-card__tags">
+                            <span class="badge">React</span>
+                            <span class="badge">Ethers.js</span>
+                            <span class="badge">Web3</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-card reveal stagger-2" data-category="saas">
+                    <div class="project-card__image">
+                        <img src="assets/project-metricflow.png" alt="Metric Flow Analytics Dashboard" loading="lazy" />
+                        <div class="project-card__overlay">
+                            <span class="badge">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-card__info">
+                        <span class="project-card__category">SaaS · Dashboard</span>
+                        <h3 class="project-card__title">Metric Flow</h3>
+                        <p class="project-card__desc">Real-time analytics platform with interactive data visualizations
+                            and predictive insights.</p>
+                        <div class="project-card__tags">
+                            <span class="badge">Next.js</span>
+                            <span class="badge">D3.js</span>
+                            <span class="badge">Supabase</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="project-card reveal stagger-3" data-category="branding">
+                    <div class="project-card__image">
+                        <img src="assets/project-voidlabs.png" alt="Void Labs Brand Identity" loading="lazy" />
+                        <div class="project-card__overlay">
+                            <span class="badge">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-card__info">
+                        <span class="project-card__category">Branding · Identity</span>
+                        <h3 class="project-card__title">Void Labs</h3>
+                        <p class="project-card__desc">Complete brand identity for a stealth-mode tech startup — logo,
+                            typography, and collateral system.</p>
+                        <div class="project-card__tags">
+                            <span class="badge">Figma</span>
+                            <span class="badge">Branding</span>
+                            <span class="badge">Print</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 4 -->
+                <div class="project-card reveal stagger-4" data-category="web3">
+                    <div class="project-card__image">
+                        <img src="assets/project-chromatic.png" alt="Chromatic NFT Marketplace" loading="lazy" />
+                        <div class="project-card__overlay">
+                            <span class="badge">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-card__info">
+                        <span class="project-card__category">Web3 · NFT</span>
+                        <h3 class="project-card__title">Chromatic</h3>
+                        <p class="project-card__desc">Curated NFT marketplace with 3D gallery views, on-chain minting,
+                            and artist profiles.</p>
+                        <div class="project-card__tags">
+                            <span class="badge">Three.js</span>
+                            <span class="badge">Solidity</span>
+                            <span class="badge">IPFS</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 5 -->
+                <div class="project-card reveal stagger-5" data-category="mobile">
+                    <div class="project-card__image">
+                        <img src="assets/project-pulse.png" alt="Pulse Health Mobile App" loading="lazy" />
+                        <div class="project-card__overlay">
+                            <span class="badge">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-card__info">
+                        <span class="project-card__category">Mobile · iOS</span>
+                        <h3 class="project-card__title">Pulse Health</h3>
+                        <p class="project-card__desc">Health monitoring iOS app with activity rings, sleep tracking, and
+                            personalized coaching.</p>
+                        <div class="project-card__tags">
+                            <span class="badge">Swift</span>
+                            <span class="badge">HealthKit</span>
+                            <span class="badge">UIKit</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 6 -->
+                <div class="project-card reveal stagger-6" data-category="saas">
+                    <div class="project-card__image">
+                        <img src="assets/project-synapse.png" alt="Synapse AI Platform" loading="lazy" />
+                        <div class="project-card__overlay">
+                            <span class="badge">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-card__info">
+                        <span class="project-card__category">SaaS · AI</span>
+                        <h3 class="project-card__title">Synapse AI</h3>
+                        <p class="project-card__desc">AI assistant platform with conversational UI, neural
+                            visualization, and automated pipelines.</p>
+                        <div class="project-card__tags">
+                            <span class="badge">Next.js</span>
+                            <span class="badge">OpenAI</span>
+                            <span class="badge">Vercel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+       ABOUT
+       ═══════════════════════════════════════ -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">About</span>
+                <h2>The Human Behind<br />the <span class="gradient-text">Pixels</span></h2>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid reveal">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="50" data-suffix="+">0+</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="5" data-suffix="+">0+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="30" data-suffix="+">0+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="99" data-suffix="%">0%</div>
+                    <div class="stat-label">Pixel Perfection</div>
+                </div>
+            </div>
+            <div class="about-grid">
+                <div class="reveal stagger-1">
+                    <p class="about__bio">
+                        I'm a designer-developer hybrid who believes the best digital
+                        experiences sit at the intersection of <strong>art and engineering</strong>.
+                        With 5+ years crafting interfaces for startups, agencies, and
+                        Web3 ventures, I bring a relentless attention to detail and a
+                        deep love for motion, typography, and dark mode aesthetics.
+                    </p>
+                    <p class="about__bio">
+                        When I'm not pushing pixels or writing code, you'll find me
+                        exploring generative art, experimenting with shaders, or
+                        overthinking border-radius values.
+                    </p>
+
+                    <!-- Tech Stack -->
+                    <h3 style="margin-top:var(--space-8);margin-bottom:var(--space-4);">Tech Stack</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item">
+                            <i data-lucide="figma" style="width:24px;height:24px;"></i>
+                            <span>Figma</span>
+                        </div>
+                        <div class="tech-item">
+                            <i data-lucide="code-2" style="width:24px;height:24px;"></i>
+                            <span>React</span>
+                        </div>
+                        <div class="tech-item">
+                            <i data-lucide="wind" style="width:24px;height:24px;"></i>
+                            <span>Next.js</span>
+                        </div>
+                        <div class="tech-item">
+                            <i data-lucide="paintbrush" style="width:24px;height:24px;"></i>
+                            <span>Tailwind</span>
+                        </div>
+                        <div class="tech-item">
+                            <i data-lucide="move" style="width:24px;height:24px;"></i>
+                            <span>Framer</span>
+                        </div>
+                        <div class="tech-item">
+                            <i data-lucide="box" style="width:24px;height:24px;"></i>
+                            <span>Three.js</span>
+                        </div>
+                        <div class="tech-item">
+                            <i data-lucide="cpu" style="width:24px;height:24px;"></i>
+                            <span>GSAP</span>
+                        </div>
+                        <div class="tech-item">
+                            <i data-lucide="database" style="width:24px;height:24px;"></i>
+                            <span>Supabase</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Values -->
+                <div class="about__values reveal stagger-2">
+                    <div class="value-item">
+                        <h3>Precision First</h3>
+                        <p>Every pixel, every transition, every micro-interaction is intentional. Details aren't details
+                            — they are the design.</p>
+                    </div>
+                    <div class="value-item">
+                        <h3>Bold by Default</h3>
+                        <p>Safe design is forgettable. I push boundaries while respecting usability — standing out
+                            shouldn't mean sacrificing function.</p>
+                    </div>
+                    <div class="value-item">
+                        <h3>Ship & Iterate</h3>
+                        <p>Beautiful ideas mean nothing without execution. I build fast, test relentlessly, and refine
+                            based on real feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+       TESTIMONIALS
+       ═══════════════════════════════════════ -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Testimonials</span>
+                <h2>Kind Words from<br /><span class="gradient-text">Great People</span></h2>
+            </div>
+            <div class="grid-3">
+                <div class="testimonial-card reveal stagger-1">
+                    <p class="testimonial-card__quote">
+                        Tipsy Studio transformed our entire product experience. The
+                        attention to motion design and polish was unlike anything
+                        we'd seen. Truly world-class work.
+                    </p>
+                    <div class="testimonial-card__author">
+                        <div class="testimonial-card__avatar">AK</div>
+                        <div>
+                            <div class="testimonial-card__name">Alex Kim</div>
+                            <div class="testimonial-card__role">CEO, Nexus Protocol</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal stagger-2">
+                    <p class="testimonial-card__quote">
+                        Working with Tipsy was a game-changer. They bridged the gap
+                        between design and code seamlessly — delivering a product
+                        that both looked beautiful and performed flawlessly.
+                    </p>
+                    <div class="testimonial-card__author">
+                        <div class="testimonial-card__avatar">SR</div>
+                        <div>
+                            <div class="testimonial-card__name">Sarah Rivera</div>
+                            <div class="testimonial-card__role">CTO, Metric Flow</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal stagger-3">
+                    <p class="testimonial-card__quote">
+                        The best designer-developer I've ever worked with. Tipsy
+                        doesn't just execute — they elevate. Our conversion rate
+                        jumped 40% after the redesign.
+                    </p>
+                    <div class="testimonial-card__author">
+                        <div class="testimonial-card__avatar">JM</div>
+                        <div>
+                            <div class="testimonial-card__name">Jordan Miller</div>
+                            <div class="testimonial-card__role">Founder, Void Labs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+       CONTACT
+       ═══════════════════════════════════════ -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Contact</span>
+                <h2>Let's Build<br />Something <span class="gradient-text">Together</span></h2>
+            </div>
+            <div class="contact-grid">
+                <form class="reveal stagger-1" id="contactForm">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Name</label>
+                        <input type="text" class="form-input" id="name" name="name" placeholder="Your name" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" class="form-input" id="email" name="email" placeholder="hello@example.com"
+                            required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="message">Message</label>
+                        <textarea class="form-textarea" id="message" name="message"
+                            placeholder="Tell me about your project..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-pill btn-lg">
+                        <i data-lucide="send" style="width:18px;height:18px;"></i>
+                        Send Message
+                    </button>
+                </form>
+                <div class="contact__info reveal stagger-2">
+                    <div>
+                        <h3>Let's connect</h3>
+                        <p>
+                            Got a project in mind? Want to collaborate? Or just want to
+                            say hi? Drop a message and I'll get back within 24 hours.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom:var(--space-4);">Find me on</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Twitter / X">
+                                <i data-lucide="twitter" style="width:20px;height:20px;"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="GitHub">
+                                <i data-lucide="github" style="width:20px;height:20px;"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="LinkedIn">
+                                <i data-lucide="linkedin" style="width:20px;height:20px;"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Dribbble">
+                                <i data-lucide="dribbble" style="width:20px;height:20px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-caption">Availability</span>
+                        <p style="margin-top:var(--space-2);">
+                            <span class="badge">
+                                <span
+                                    style="width:6px;height:6px;background:#34D399;border-radius:50%;display:inline-block;"></span>
+                                Open for projects
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <span class="footer__copy">© 2026 Tipsy Studio. All rights reserved.</span>
+            <button class="footer__top" id="backToTop">
+                <i data-lucide="arrow-up" style="width:14px;height:14px;"></i>
+                Back to top
+            </button>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════
+       THEME SWITCHER
+       ═══════════════════════════════════════ -->
+    <div class="theme-switcher">
+        <button class="theme-dot theme-dot--neon active" data-theme="neon" aria-label="Neon theme"></button>
+        <button class="theme-dot theme-dot--aurora" data-theme="aurora" aria-label="Aurora theme"></button>
+        <button class="theme-dot theme-dot--void" data-theme="void" aria-label="Void theme"></button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/particles.js"></script>
+</body>
+
+</html>
